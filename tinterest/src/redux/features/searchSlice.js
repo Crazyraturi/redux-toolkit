@@ -4,7 +4,7 @@ export const searchSlice = createSlice({
   name: "search",
   initialState: {
     query: "",
-    activeTab:"photos",
+    activeTab: "photos",
     results: [],
     loading: false,
     error: null,
@@ -16,9 +16,9 @@ export const searchSlice = createSlice({
     setActiveTab: (state, action) => {
       state.activeTab = action.payload;
     },
-    setLoading: (state,action) => {
-    //   so we can write dispatch(setLoading(true));
-    //   dispatch(setLoading(false));
+    setLoading: (state, action) => {
+      //   so we can write dispatch(setLoading(true));
+      //   dispatch(setLoading(false));
 
       state.loading = action.payload;
       if (state.payload) state.error = null;
@@ -33,8 +33,7 @@ export const searchSlice = createSlice({
     },
     clearResults: (state) => {
       state.results = [];
-      state.loading = false,
-      state.error = null;
+      (state.loading = false), (state.error = null);
     },
   },
 });
